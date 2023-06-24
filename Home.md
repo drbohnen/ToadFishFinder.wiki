@@ -1,14 +1,14 @@
-**Welcome to the ToadFishFinder wiki!**
+# **Welcome to the ToadFishFinder wiki!**
 
 ### Installation:
 Place the TopadFishFinder folder in your MATLAB path
 
 Install the ResNET50 model in MATLAB: 
 
--> In MATLAB, try opening the Add-Ons Explorer (in the home tab of the toolstrip) -> In the Add-Ons Explorer, search for "reset-50". -> Open the "Deep Learning Toolbox Model for ResNet-50 Network" page in the search results. -> Click the Install button.
+-> In MATLAB, try opening the Add-Ons Explorer (in the home tab of the tool strip) -> In the Add-Ons Explorer, search for "reset-50". -> Open the "Deep Learning Toolbox Model for ResNet-50 Network" page in the search results. -> Click the Install button.
 
 System Requirements:
-The code is developed assuming the user has a multi-core CPU and CUDA-enabled NVIDIA GPU (i.e., a modern workstation running windows v10/11 or Linux). It will, however, run just fine -- although more slowly -- on Windows or Linux machines without GPUs or an OSX computer (where NVIDIA GPUs are not supported).
+The code is developed assuming the user has a multi-core CPU and CUDA-enabled NVIDIA GPU (i.e., a modern workstation running Windows v10/11 or Linux). It will run just fine -- although more slowly -- on Windows or Linux machines without GPUs or an OSX computer (where NVIDIA GPUs are not supported); lines of code where GPUArrays are called and would simply need to be commented out.  
 
 The code has been developed and tested on MATLAB 2022a,b on Windows 11, Redhat Linux 8 and OSX v12 Monterey MATLAB Toolbox Requirements: Statistics and Machine Learning, Signal Processing, Deep Learning.
 
@@ -64,13 +64,13 @@ The code has been developed and tested on MATLAB 2022a,b on Windows 11, Redhat L
 
 > **Ocount** is the total number of other signals classed 
 
-> Note that the frequency range, sweep and standard deviation (width) of kernels, as well as the detection threshold, can be edited in the code 
-> near line 39. 
-Defaults are: 
+> Note that the frequency range, sweep and standard deviation (width) of kernels, as well as the detection threshold can be edited in the code.  
+
+The default or hardwired, which have been judge appropriate base on work in Chesapeake Bay and Pamlico Sound, are:  
 
     > s=10;    % standard deviation of harmonic (Hz) width 
     > sweep=3; % sweep applied to F1 harmonic (Hz)  
-    > Frange=[100 339];   % min and the max range of the first harmonic 
+    > Frange=[100 339];   % min and the max range of the first harmonic to be considered.  
     > thres=0.25;         % detection threshold for peak detection 
 
 ### Making a wrapper 
