@@ -74,5 +74,5 @@ Defaults are:
     > thres=0.25;         % detection threshold for peak detection 
 
 ### Making a wrapper 
-Most users will what to make a wrapper script to feed data into the ppDeepPerchDetector function.  As everyone organizes their data somewhat differently, I have not included a wrapper here.  But if you'd like an example, feel free to reach out:
+Most users will what to make a wrapper script to feed data into the tfDeepCataloggerfunction.  As everyone organizes their data somewhat differently, I have not included a wrapper here.  But if you'd like an example, feel free to reach out:
 drbohnen [AT] ncsu.edu 
