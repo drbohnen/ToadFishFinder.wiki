@@ -51,7 +51,7 @@ The code has been developed and tested on MATLAB 2022a,b on Windows 11, Redhat L
 
 > **deleteflag** can be'bwhistle', 'other', 'all', 'none' - specify which spectrograms NOT to keep for review.  So, 'none' keeps everything.     
 
-> **predffreq** and **predffreq_uncert** are estimates of the fundamental frequency and the +/- range (Hz) over which you want to apply a weight of 1 to the kernel cross correlations.  Units of Hz.   To apply w = 1 to all kernel frequencies, use the center frequency of 220 and range of 150.  
+> **predffreq** and **predffreq_uncert** are estimates of the fundamental frequency and the +/- range (Hz) over which you want to apply a weight of 1 to the kernel cross correlations.  Units of Hz.   To apply w = 1 to all kernel frequencies, use the center frequency of 220 and range of 150.  The lower cutoff predffreq-predffreq_uncert and highcutoff = predffreq+predffreq_uncert; 
 
 
 **OUTPUT**
