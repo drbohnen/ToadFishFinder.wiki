@@ -1,16 +1,16 @@
 # Welcome to the ToadFishFinder wiki!
 
-# **Background**
+## Background
 
 
 
-# **Running ToadFishFinder** 
+## Running ToadFishFinder
 
 **The main function is tfDeepCatalogger:**
 
  [predictedLabels, DetTime, Bcount, Ocount]=tfDeepCatalogger(v24,station,fileID,rootdir,classifier,predffreq,predffreq_uncert,deleteflag,fstartdatetime) 
 
-**INPUT: **
+**INPUT**
 
 >  **v24** is a pressure-corrected waveform sampled at 24kHz unfiltered  
 
