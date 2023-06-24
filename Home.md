@@ -32,6 +32,7 @@ The code has been developed and tested on MATLAB 2022a,b on Windows 11, Redhat L
 
 
 2. Call the software. 
+
 `[predictedLabels, DetTime, Bcount, Ocount]=tfDeepCatalogger(data24,'DB','      ', 'd_outtest', classifier,220, 240, 'none', [2017,X,X,X,X]);`
 
 [predictedLabels, DetTime, Bcount, Ocount]= ...tfDeepCatalogger(v24,station,fileID,rootdir,classifier,predffreq,predffreq_uncert,deleteflag,fstartdatetime) 
