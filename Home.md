@@ -39,10 +39,10 @@
  
 1. Load a sample of passive acoustic data, apply pressure corrections and resample at 24,000 Hz. One would typically feed in a few minutes of data at a time.
 
-    >> [y,fs]=audioread('201351190.170417222002.wav');  % soundtrap data sampled at 96 kHz. 
-    >> y=y(6*fs:126*fs); % trim off calibration pulse at the start of the file and read 120 seconds. 
-    >> gain=172.2; y=(y-mean(y))*(10^(gain/20));  % apply calibration to uPa 
-    >> y=resample(y,1,4);  % resample to 24kHz, with anti-alias filter and correct for filter delay. 
+    `[y,fs]=audioread('201351190.170417222002.wav');  % soundtrap data sampled at 96 kHz. `
+    `y=y(6*fs:126*fs); % trim off calibration pulse at the start of the file and read 120 seconds. `
+    `gain=172.2; y=(y-mean(y))*(10^(gain/20));  % apply calibration to uPa `
+    `y=resample(y,1,4);  % resample to 24kHz, with anti-alias filter and correct for filter delay. `
 
 
     {Note that if your original sample rate is not an easy multiple of 24,000, use the MATLAB rat 
