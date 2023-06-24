@@ -14,9 +14,6 @@ The code has been developed and tested on MATLAB 2022a,b on Windows 11, Redhat L
 
 ### Running ToadFishFinder
 
-
-**USAGE**
- 
 1. Load a sample of passive acoustic data, apply pressure corrections and resample at 24,000 Hz. One would typically feed in a few minutes of data at a time.
 
     `[y,fs]=audioread('201351190.170417222002.wav');  % soundtrap data sampled at 96 kHz. `
@@ -34,16 +31,11 @@ The code has been developed and tested on MATLAB 2022a,b on Windows 11, Redhat L
      [p,q] = rat(24000/50000); y = resample(y,p,q) } 
 
 
-
-> %[predictedLabels, DetTime, Bcount, Ocount]=tfDeepCatalogger(v24,station,fileID,detectionfolder,classifier,predffreq, predffreq_uncert, deleteflag, fstartdatetime);
-
-[predictedLabels, DetTime, Bcount, Ocount]=tfDeepCatalogger(data24,'DB','      ', 'd_outtest', classifier,220, 240, 'none', [2017,X,X,X,X]);
+2. Call the software. 
+`[predictedLabels, DetTime, Bcount, Ocount]=tfDeepCatalogger(data24,'DB','      ', 'd_outtest', classifier,220, 240, 'none', [2017,X,X,X,X]);`
 
 
-## Function Help 
-**The main function is tfDeepCatalogger:**
-
- [predictedLabels, DetTime, Bcount, Ocount]=tfDeepCatalogger(v24,station,fileID,rootdir,classifier,predffreq,predffreq_uncert,deleteflag,fstartdatetime) 
+[predictedLabels, DetTime, Bcount, Ocount]=tfDeepCatalogger(v24,station,fileID,rootdir,classifier,predffreq,predffreq_uncert,deleteflag,fstartdatetime) 
 
 **INPUT**
 
@@ -58,6 +50,8 @@ The code has been developed and tested on MATLAB 2022a,b on Windows 11, Redhat L
 > **classifier** is the name of the classification object (pre-loaded into workspace) 
 
 > **deleteflag** can be'bwhistle', 'other', 'all', 'none' - specify which spectrograms NOT to keep for review.  So, 'none' keeps everything.     
+
+> **predffreq** and **predffreq_uncert** are your estimate of the fundamental frequency and the +/- range (Hz) over which you want to apply a weight of 1 to the kernel cross. cortelations. 
 
 
 **OUTPUT**
@@ -79,3 +73,6 @@ Defaults are:
     > Frange=[100 339];   % min and max range of the first harmonic 
     > thres=0.25;         % detection threshold for peak detection 
 
+### Making a wrapper 
+Most users will what to make a wrapper script to feed data into the ppDeepPerchDetector function.  As everyone organizes their data somewhat differently, I have not included a wrapper here.  But if you'd like an example, feel free to reach out:
+drbohnen [AT] ncsu.edu 
