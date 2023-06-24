@@ -71,10 +71,11 @@ The code has been developed and tested on MATLAB 2022a,b on Windows 11, Redhat L
 > **Ocount** is the total number of other signals classed 
 
 > Note that the frequency range, sweep and standard deviation (width) of kernels, as well as the detection threshold, can be edited in the code 
-> near line 39. Defaults are: 
+> near line 39. 
+Defaults are: 
 
-> s=10;    % standard deviation of harmonic (Hz) width 
-> sweep=3; % sweep applied to F1 harmonic (hz)  
-> Frange=[100 339];   % min and max range of the first harmonic 
-> thres=0.25;         % detection threshold for peak detection 
+    > s=10;    % standard deviation of harmonic (Hz) width 
+    > sweep=3; % sweep applied to F1 harmonic (hz)  
+    > Frange=[100 339];   % min and max range of the first harmonic 
+    > thres=0.25;         % detection threshold for peak detection 
 
