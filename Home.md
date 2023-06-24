@@ -34,14 +34,13 @@ The code has been developed and tested on MATLAB 2022a,b on Windows 11, Redhat L
 2. Call the software. 
 `[predictedLabels, DetTime, Bcount, Ocount]=tfDeepCatalogger(data24,'DB','      ', 'd_outtest', classifier,220, 240, 'none', [2017,X,X,X,X]);`
 
-
-[predictedLabels, DetTime, Bcount, Ocount]=tfDeepCatalogger(v24,station,fileID,rootdir,classifier,predffreq,predffreq_uncert,deleteflag,fstartdatetime) 
+[predictedLabels, DetTime, Bcount, Ocount]= ...tfDeepCatalogger(v24,station,fileID,rootdir,classifier,predffreq,predffreq_uncert,deleteflag,fstartdatetime) 
 
 **INPUT**
 
 >  **v24** is a pressure-corrected waveform sampled at 24kHz unfiltered  
 
->  **station** is character string with the name of the station or site e.g., 'CB'
+>  **station** is a character string with the name of the station or site e.g., 'CB'
 
 >  **fileID** is a character string with ID for recording.  If feeding in 2 min files, you might use the file name from which the data were extracted 
 
@@ -51,7 +50,7 @@ The code has been developed and tested on MATLAB 2022a,b on Windows 11, Redhat L
 
 > **deleteflag** can be'bwhistle', 'other', 'all', 'none' - specify which spectrograms NOT to keep for review.  So, 'none' keeps everything.     
 
-> **predffreq** and **predffreq_uncert** are your estimate of the fundamental frequency and the +/- range (Hz) over which you want to apply a weight of 1 to the kernel cross. cortelations. 
+> **predffreq** and **predffreq_uncert** are estimates of the fundamental frequency and the +/- range (Hz) over which you want to apply a weight of 1 to the kernel cross correlations.  Units of Hz.   To apply w = 1 to all kernel frequencies, use the center frequency of 220 and range of 150.  
 
 
 **OUTPUT**
@@ -69,8 +68,8 @@ The code has been developed and tested on MATLAB 2022a,b on Windows 11, Redhat L
 Defaults are: 
 
     > s=10;    % standard deviation of harmonic (Hz) width 
-    > sweep=3; % sweep applied to F1 harmonic (hz)  
-    > Frange=[100 339];   % min and max range of the first harmonic 
+    > sweep=3; % sweep applied to F1 harmonic (Hz)  
+    > Frange=[100 339];   % min and the max range of the first harmonic 
     > thres=0.25;         % detection threshold for peak detection 
 
 ### Making a wrapper 
