@@ -40,8 +40,11 @@
 1. Load a sample of passive acoustic data, apply pressure corrections and resample at 24,000 Hz. One would typically feed in a few minutes of data at a time.
 
     `[y,fs]=audioread('201351190.170417222002.wav');  % soundtrap data sampled at 96 kHz. `
+
     `y=y(6*fs:126*fs); % trim off calibration pulse at the start of the file and read 120 seconds. `
+
     `gain=172.2; y=(y-mean(y))*(10^(gain/20));  % apply calibration to uPa `
+
     `y=resample(y,1,4);  % resample to 24kHz, with anti-alias filter and correct for filter delay. `
 
 
@@ -49,6 +52,9 @@
      function to determine by what factor 'p' to first upsample the data, before applying an 
      anti-aliasing filter and downsampling by 'q'. For example, if you collected data at 50,000 Hz.  
      [p,q] = rat(24000/50000); y = resample(y,p,q) } 
+
+
+
 > %[predictedLabels, DetTime, Bcount, Ocount]=tfDeepCatalogger(v24,station,fileID,detectionfolder,classifier,predffreq, predffreq_uncert, deleteflag, fstartdatetime);
 
 [predictedLabels, DetTime, Bcount, Ocount]=tfDeepCatalogger(data24,'DB','      ', 'd_outtest', classifier,220, 240, 'none', [2017,X,X,X,X]);
