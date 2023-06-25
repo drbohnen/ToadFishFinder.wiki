@@ -95,6 +95,7 @@ drbohnen [AT] ncsu.edu
 
 ### Other codes provided 
 The function **tfLabler.m** can be used to generate new training data.  
+
 The script **tfDeepToadTraining.m** can be used to retrain the model, or train a new model with additional site-specific labeled data.
  
 The script **tfTSNE.m** will perform a TSNE visualization of the labeled data based on RESNET-50 Activations. 
