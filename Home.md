@@ -18,7 +18,7 @@ The code has been developed and tested on MATLAB 2022a,b on Windows 11, Redhat L
 
 1. Load a sample of passive acoustic data, apply pressure corrections and resample at 24,000 Hz. One would typically feed in a few minutes of data at a time.
 
-    `[y,fs]=audioread('201351190.170417222002.wav');  % soundtrap data sampled at 96 kHz. `
+    `[y,fs]=audioread('201351190.170418174002.wav');  % soundtrap data sampled at 96 kHz. `
 
     `y=y(6*fs:126*fs); % trim off calibration pulse at the start of the file and read 120 seconds. `
 
@@ -35,10 +35,17 @@ The code has been developed and tested on MATLAB 2022a,b on Windows 11, Redhat L
 
 2. Call the software. 
 
-`[predictedLabels, DetTime, Bcount, Ocount]=tfDeepCatalogger(data24,'DB','      ', 'd_outtest', classifier,220, 240, 'none', [2017,X,X,X,X]);`
+ `load tfClassifier_v4.mat % load the classifier model`  
 
+`[predictedLabels, DetTime, Bcount, Ocount]=tfDeepCatalogger(y,'BB','201351190.170418174002.wav', 'd_test', classifier,220, 120, 'none',[2017,4,21,17,40,00])`
 
-***
+y is the 24 kHz data, 'BB' is the site name text string, '201351190.170418174002.wav' is the file name used as a File ID, 'd_test' is the directory where images and detection tables will be written, the weights of 1 will be applied to kernels with frequencies 220 +/-120, which spans the full range considered (i.e., no weighting is used), and [2017,4,21,17,40,00] is the UTC start time of the data segment y. 
+
+The following directories are written: 
+
+![image](https://github.com/drbohnen/ToadFishFinder/assets/56642536/ed6cf89e-c73a-4692-9c3d-682d05838644)
+
+In this example, there were 151 candidate signals.  The classifier classes 117 as boatwhistles and 34 as other. 
 
 ### Function Help
 
