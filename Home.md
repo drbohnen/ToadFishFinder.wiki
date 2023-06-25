@@ -1,7 +1,7 @@
 # **Welcome to the ToadFishFinder wiki!**
 
 ### Installation:
-Place the TopadFishFinder folder in your MATLAB path
+Place the ToadFishFinder folder in your MATLAB path
 
 Install the ResNET50 model in MATLAB: 
 
@@ -78,7 +78,7 @@ In this example, there were 151 candidate signals.  The classifier classes 117 a
 
 **Ocount** is the total number of other signals classed 
 
-> Note that the frequency range, sweep and standard deviation (width) of kernels, as well as the detection threshold can be edited in the code.  The default or hardwired, which have been judge appropriate base on work in Chesapeake Bay and Pamlico Sound, are:  
+> Note that the frequency range, sweep and standard deviation (width) of kernels, as well as the detection threshold can be edited in the code.  The default hardwired values have been judged appropriate base on work in Chesapeake Bay and Pamlico Sound. They are:  
 
     > s=10;    % standard deviation of harmonic (Hz) width 
     > sweep=3; % sweep applied to F1 harmonic (Hz)  
@@ -94,7 +94,7 @@ drbohnen [AT] ncsu.edu
 ***
 
 ### Other codes provided 
-The function **tfLabler.m** can be used to generate new training data.  
+The function **tfLabler.m** can be used to label/generate new training data.  
 
 The script **tfDeepToadTraining.m** can be used to retrain the model, or train a new model with additional site-specific labeled data.
  
