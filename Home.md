@@ -93,7 +93,12 @@ drbohnen [AT] ncsu.edu
 
 ***
 
-### How it works
+### Other codes provided 
+The function **tfLabler.m** can be used to generate new training data.  
+The script **tfDeepToadTraining.m** can be used to retrain the model, or train a new model with additional site-specific labeled data. 
+The script tfTSNE.m will perform a TSNE visualization of the labeled data based on RESNET-50 Activations. 
+
+### A bit about how it works
 
 Candidate signals are identified by matching a suite of harmonic kernels using spectrogram cross-correlation (modified after Ricci et al., 2017 PlosOne).  Frequency-reassigned spectrogram images are then generated for each detection and fed into a pre-trained convolutional neural network (CNN). The activations from a fully connected layer within that network are used as features in a support vector machine (SVM) classifier, which identifies signals as belonging to a ‘boatwhistle’ or ‘other’ class.   
 
